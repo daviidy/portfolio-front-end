@@ -3,7 +3,6 @@
 import { useState, useEffect, ReactNode } from "react";
 import { Lock, Eye, EyeOff } from "lucide-react";
 
-// SHA-256 of "WealthForever!26"
 const CORRECT_HASH = "698763e0059fc6f7ab259724edb41a2e04547c861018a15603de2ed85f6040a4";
 const STORAGE_KEY = "dy_auth_v1";
 
