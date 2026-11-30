@@ -13,3 +13,35 @@ export function absoluteUrl(path: string = "/"): string {
 export function canonical(path: string) {
   return { canonical: absoluteUrl(path) };
 }
+
+// Title, description, canonical, Open Graph and Twitter for a simple page.
+// The root layout's title template adds " | <name>" to `title`.
+export function pageMetadata({
+  title,
+  description,
+  path,
+}: {
+  title: string;
+  description: string;
+  path: string;
+}) {
+  const url = absoluteUrl(path);
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "Nda David Yao",
+      locale: "en_US",
+      type: "website" as const,
+    },
+    twitter: {
+      card: "summary_large_image" as const,
+      title,
+      description,
+    },
+  };
+}

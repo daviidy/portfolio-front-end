@@ -5,7 +5,7 @@ import { ROADMAP_BOOKING_URL } from "@/data/site";
 
 export const metadata: Metadata = {
   alternates: canonical("/roadmap/guide"),
-  title: "The Immigrant's Wealth Roadmap | David Yao",
+  title: "The Immigrant's Wealth Roadmap",
   robots: { index: false, follow: false },
 };
 

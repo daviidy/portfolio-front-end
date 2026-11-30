@@ -1,15 +1,15 @@
-import { canonical } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Script from "next/script";
 import { ROADMAP_FORM_ID, ROADMAP_FORM_URL } from "@/data/site";
 
-export const metadata: Metadata = {
-  alternates: canonical("/roadmap"),
-  title: "The Immigrant's Wealth Roadmap | David Yao",
+export const metadata: Metadata = pageMetadata({
+  title: "The Immigrant's Wealth Roadmap",
   description:
     "Free guide: the roadmap to build wealth in the US as an immigrant. Your FIN number, the 3 goals of money, the 4 principles of prudent investing, and authentic wealth in 3D.",
-};
+  path: "/roadmap",
+});
 
 const INSIDE = [
   ["01", "Your destination", "Your FIN number starts with the income you want when you retire, not with a rule built to help you survive."],

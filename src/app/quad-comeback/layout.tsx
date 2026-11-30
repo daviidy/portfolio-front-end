@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
-import { canonical } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-// page.tsx is a client component, so its canonical lives here.
+// page.tsx is a client component, so its metadata lives here.
 export const metadata: Metadata = {
-  alternates: canonical("/quad-comeback"),
+  ...pageMetadata({
+    title: "Right Quad Comeback: 8-Week Home Strength Program",
+    description:
+      "An 8-week, phase-by-phase home program to rebuild right quad strength after patellar tendon repair, from wall sits to single-leg box squats, with session and strength-check tracking.",
+    path: "/quad-comeback",
+  }),
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

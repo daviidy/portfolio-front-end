@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
-import { canonical } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-// page.tsx is a client component, so its canonical lives here.
+// page.tsx is a client component, so its metadata lives here.
 export const metadata: Metadata = {
-  alternates: canonical("/dreams"),
+  ...pageMetadata({
+    title: "My Dreams",
+    description:
+      "My personal dream board: the goals I'm working toward and the ones I've already achieved.",
+    path: "/dreams",
+  }),
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
-import { canonical } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-// page.tsx is a client component, so its canonical lives here.
+// page.tsx is a client component, so its metadata lives here.
 export const metadata: Metadata = {
-  alternates: canonical("/bicep-comeback"),
+  ...pageMetadata({
+    title: "Bicep Push: 4-Week Arm Program",
+    description:
+      "A 4-week arm program to grow from 16.5\" to 17.5\": gym sessions Tuesday and Thursday plus home workouts with incline curls, cables, 21s and slow eccentrics.",
+    path: "/bicep-comeback",
+  }),
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

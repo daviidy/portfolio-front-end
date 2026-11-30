@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { canonical } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import { HackathonCard } from "@/components/hackathon-card";
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
@@ -14,7 +14,12 @@ import Markdown from "react-markdown";
 
 
 export const metadata: Metadata = {
-  alternates: canonical("/about"),
+  ...pageMetadata({
+    title: "About Me: Software Engineer and Teacher",
+    description:
+      "Senior software engineer with 8 years of experience building business applications in TypeScript, React and Java, who loves teaching. My work experience, education, projects and hackathons.",
+    path: "/about",
+  }),
 };
 
 const BLUR_FADE_DELAY = 0.04;
