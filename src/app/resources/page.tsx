@@ -1,9 +1,11 @@
+import { canonical } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Calculator, Map as MapIcon } from "lucide-react";
 import { SiteHeader } from "@/components/home/sections";
 
 export const metadata: Metadata = {
+  alternates: canonical("/resources"),
   title: "Resources",
   description: "Free tools and guides to see what taxes will cost you in retirement and how to build wealth in the US.",
 };

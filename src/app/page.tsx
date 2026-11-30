@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { canonical } from "@/lib/seo";
 import {
   FinalCta,
   Hero,
@@ -6,6 +8,11 @@ import {
   WhatIDid,
   WhoAmI,
 } from "@/components/home/sections";
+
+
+export const metadata: Metadata = {
+  alternates: canonical("/"),
+};
 
 export default function HomePage() {
   return (

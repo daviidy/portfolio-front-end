@@ -1,9 +1,11 @@
+import { canonical } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "@/components/home/sections";
 import { bookingHref } from "@/data/site";
 
 export const metadata: Metadata = {
+  alternates: canonical("/workshop/call"),
   title: "Book a one-on-one call",
   description: "Pick a time for a private one-on-one retirement plan review.",
 };

@@ -1,9 +1,11 @@
+import { canonical } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "@/components/home/sections";
 import { CalculatorGatePage } from "@/components/resources/calculator-gate-page";
 
 export const metadata: Metadata = {
+  alternates: canonical("/resources/retirement-tax-calculator"),
   title: "Retirement Tax Calculator",
   description:
     "Free calculator: see how long your 401(k), IRA or brokerage account will last and what taxes will really cost you.",

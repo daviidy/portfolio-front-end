@@ -1,8 +1,10 @@
+import { canonical } from "@/lib/seo";
 import BlurFade from "@/components/magicui/blur-fade";
 import { getBlogPosts } from "@/data/blog";
 import Link from "next/link";
 
 export const metadata = {
+  alternates: canonical("/blog"),
   title: "Blog",
   description: "My thoughts on software development, life, and more.",
 };

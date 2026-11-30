@@ -1,8 +1,10 @@
+import { canonical } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ROADMAP_BOOKING_URL } from "@/data/site";
 
 export const metadata: Metadata = {
+  alternates: canonical("/roadmap/guide"),
   title: "The Immigrant's Wealth Roadmap | David Yao",
   robots: { index: false, follow: false },
 };

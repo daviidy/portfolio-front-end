@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { canonical } from "@/lib/seo";
 import { HackathonCard } from "@/components/hackathon-card";
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
@@ -9,6 +11,11 @@ import { DATA } from "@/data/resume";
 import Link from "next/link";
 import Image from "next/image";
 import Markdown from "react-markdown";
+
+
+export const metadata: Metadata = {
+  alternates: canonical("/about"),
+};
 
 const BLUR_FADE_DELAY = 0.04;
 

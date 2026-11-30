@@ -37,6 +37,8 @@ export const metadata: Metadata = {
     template: `%s | ${DATA.name}`,
   },
   description: DATA.description,
+  // Fallback self-referencing canonical; every route also sets its own.
+  alternates: { canonical: "./" },
   icons: {
     icon: '/dave.png',
     shortcut: '/dave.png',

@@ -1,9 +1,11 @@
+import { canonical } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Script from "next/script";
 import { ROADMAP_FORM_ID, ROADMAP_FORM_URL } from "@/data/site";
 
 export const metadata: Metadata = {
+  alternates: canonical("/roadmap"),
   title: "The Immigrant's Wealth Roadmap | David Yao",
   description:
     "Free guide: the roadmap to build wealth in the US as an immigrant. Your FIN number, the 3 goals of money, the 4 principles of prudent investing, and authentic wealth in 3D.",

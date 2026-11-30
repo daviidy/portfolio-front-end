@@ -1,8 +1,10 @@
+import { canonical } from "@/lib/seo";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/home/sections";
 import { WorkshopFlow } from "@/components/workshop/workshop-flow";
 
 export const metadata: Metadata = {
+  alternates: canonical("/workshop"),
   title: "Is Your Retirement Plan Built to Last?",
   description:
     "Free in-person workshop: the principles that decide whether a retirement plan lasts, a scorecard to grade your plan, and a tax calculator. Saturday, November 21 at 2:00 PM ET, Brandywine Hundred Library, Wilmington, DE.",

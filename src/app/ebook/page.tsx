@@ -1,7 +1,9 @@
+import { canonical } from "@/lib/seo";
 import { DATA } from '../../data/resume';
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: canonical("/ebook"),
   title: "Free Ebook",
   description: "Download my free ebook and learn more about software development.",
 };
