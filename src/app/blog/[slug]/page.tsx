@@ -1,5 +1,11 @@
 import { getBlogPosts, getPost } from "@/data/blog";
-import { getDevToComments } from "@/data/devto";
+import {
+  getDevToComments,
+  getDevToSlugMap,
+  getNewSlugForLegacy,
+  isLegacyDevToSlug,
+} from "@/data/devto";
+import { absoluteUrl } from "@/lib/seo";
 import { DATA } from "@/data/resume";
 import { formatDate } from "@/lib/utils";
 import type { Metadata } from "next";
@@ -22,8 +28,12 @@ interface DevToComment {
 
 export async function generateStaticParams() {
   try {
-    const posts = await getBlogPosts();
-    return posts.map((post) => ({ slug: post.slug }));
+    const [posts, devTo] = await Promise.all([getBlogPosts(), getDevToSlugMap()]);
+    // Readable URLs, plus the old /blog/devto-<id> URLs as redirect pages.
+    return [
+      ...posts.map((post) => ({ slug: post.slug })),
+      ...devTo.map((entry) => ({ slug: entry.legacySlug })),
+    ];
   } catch (error) {
     console.error('Error generating static params:', error);
     return [];
@@ -38,6 +48,17 @@ export async function generateMetadata({
   };
 }): Promise<Metadata | undefined> {
   try {
+    if (isLegacyDevToSlug(params.slug)) {
+      const newSlug = await getNewSlugForLegacy(params.slug);
+      if (!newSlug) return undefined;
+      const target = absoluteUrl(`/blog/${newSlug}`);
+      return {
+        title: "Redirecting…",
+        alternates: { canonical: target },
+        robots: { index: false, follow: true },
+      };
+    }
+
     let post = await getPost(params.slug);
     if (!post) return undefined;
 
@@ -46,22 +67,26 @@ export async function generateMetadata({
       publishedAt: publishedTime,
       summary: description,
       image,
-      devToUrl,
     } = post.metadata;
-    let ogImage = image ? image : `${DATA.url}/og?title=${title}`;
+    const url = absoluteUrl(`/blog/${post.slug}`);
+    let ogImage = image ? image : `${DATA.url}/dave.png`;
 
     return {
       title,
       description,
+      alternates: { canonical: url },
       openGraph: {
         title,
         description,
         type: "article",
         publishedTime,
-        url: devToUrl || `${DATA.url}/blog/${post.slug}`,
+        url,
+        siteName: DATA.name,
+        authors: [DATA.name],
         images: [
           {
             url: ogImage,
+            alt: title,
           },
         ],
       },
@@ -88,17 +113,42 @@ export default async function Blog({
     slug: string;
   };
 }) {
+  if (isLegacyDevToSlug(params.slug)) {
+    const newSlug = await getNewSlugForLegacy(params.slug);
+    if (!newSlug) notFound();
+    const target = `/blog/${newSlug}`;
+    // Static export on GitHub Pages has no server redirects: instant meta
+    // refresh + JS fallback + visible link. Canonical/noindex are in metadata.
+    return (
+      <section>
+        <meta httpEquiv="refresh" content={`0; url=${target}`} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.location.replace(${JSON.stringify(target)});`,
+          }}
+        />
+        <p className="text-sm text-muted-foreground">
+          This post has moved to <Link href={target}>{absoluteUrl(target)}</Link>.
+        </p>
+      </section>
+    );
+  }
+
   let post = await getPost(params.slug);
 
   if (!post) {
+    // A known post that failed to load (e.g. DEV.to rate limit) must fail the
+    // build instead of shipping a 404 at its URL.
+    const known = (await getDevToSlugMap()).some((e) => e.slug === params.slug);
+    if (known) throw new Error(`Could not load blog post "${params.slug}"`);
     notFound();
   }
 
   // Fetch comments if it's a dev.to post
   let comments: DevToComment[] = [];
-  if (post.metadata.devToUrl && params.slug.startsWith('devto-')) {
+  if (post.metadata.devToUrl && post.devToId) {
     try {
-      comments = await getDevToComments(params.slug);
+      comments = await getDevToComments(post.devToId);
     } catch (error) {
       console.error('Error fetching comments:', error);
       // Continue rendering the page even if comments fail to load
@@ -120,8 +170,9 @@ export default async function Blog({
             description: post.metadata.summary,
             image: post.metadata.image
               ? post.metadata.image
-              : `${DATA.url}/og?title=${post.metadata.title}`,
-            url: post.metadata.devToUrl || `${DATA.url}/blog/${post.slug}`,
+              : `${DATA.url}/dave.png`,
+            url: absoluteUrl(`/blog/${post.slug}`),
+            mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
             author: {
               "@type": "Person",
               name: DATA.name,

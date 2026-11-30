@@ -2,11 +2,13 @@ import fs from "fs";
 import matter from "gray-matter";
 import type { MetadataRoute } from "next";
 import path from "path";
+import { getDevToPosts } from "@/data/devto";
+import { absoluteUrl } from "@/lib/seo";
 
-const BASE_URL = "https://david-yao.com";
-
+// URLs here must match each page's canonical exactly (see src/lib/seo.ts).
+// Not listed: /roadmap/guide (noindex) and old /blog/devto-<id> redirect pages.
 const STATIC_ROUTES = [
-  "",
+  "/",
   "/about",
   "/blog",
   "/bicep-comeback",
@@ -17,6 +19,7 @@ const STATIC_ROUTES = [
   "/quad-comeback",
   "/resources",
   "/resources/retirement-tax-calculator",
+  "/roadmap",
   "/workshop",
   "/workshop/call",
 ];
@@ -38,16 +41,21 @@ function getLocalPostSlugs(): { slug: string; lastModified: Date }[] {
     });
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = getLocalPostSlugs();
+  const devToPosts = await getDevToPosts();
   return [
     ...STATIC_ROUTES.map((route) => ({
-      url: `${BASE_URL}${route}`,
+      url: absoluteUrl(route),
       lastModified: new Date(),
     })),
     ...posts.map((post) => ({
-      url: `${BASE_URL}/blog/${post.slug}`,
+      url: absoluteUrl(`/blog/${post.slug}`),
       lastModified: post.lastModified,
+    })),
+    ...devToPosts.map((post) => ({
+      url: absoluteUrl(`/blog/${post.slug}`),
+      lastModified: new Date(post.metadata.publishedAt),
     })),
   ];
 }

@@ -39,25 +39,27 @@ export async function markdownToHTML(markdown: string) {
 }
 
 export async function getPost(slug: string) {
-  if (slug.startsWith('devto-')) {
+  const filePath = path.join("content", `${slug}.mdx`);
+  if (!fs.existsSync(filePath)) {
     const devToPost = await getDevToPost(slug);
     if (!devToPost) return null;
     const content = await markdownToHTML(devToPost.source);
     return {
       source: content,
       metadata: devToPost.metadata,
-      slug,
+      slug: devToPost.slug,
+      devToId: devToPost.devToId as number | undefined,
     };
   }
 
-  const filePath = path.join("content", `${slug}.mdx`);
   let source = fs.readFileSync(filePath, "utf-8");
   const { content: rawContent, data: metadata } = matter(source);
   const content = await markdownToHTML(rawContent);
   return {
     source: content,
-    metadata,
+    metadata: metadata as Metadata & { commentsCount?: number },
     slug,
+    devToId: undefined as number | undefined,
   };
 }
 
