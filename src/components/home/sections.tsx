@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { bookingHref } from "@/data/site";
 import { DATA } from "@/data/resume";
+import { POPULAR_POSTS, START_HERE } from "@/data/featured";
 
 // Layout follows https://contentacademy.io/claude-skill: light warm page,
 // left-aligned, eyebrow + uppercase heading + soft white cards, banner CTA.
@@ -403,6 +404,55 @@ export function WhatIDid() {
             </div>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+export function StartHere() {
+  return (
+    <section className="mx-auto max-w-6xl px-6 py-14">
+      <Eyebrow>Start here</Eyebrow>
+      <H2>Free tools, guides and popular posts</H2>
+      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {START_HERE.map((r, i) => (
+          <Link
+            key={r.href}
+            href={r.href}
+            className={`${CARD} ${BORDERS[i % BORDERS.length]} group flex flex-col p-6 transition hover:-translate-y-1`}
+          >
+            <p className="font-sf text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-bronze">
+              {r.kicker}
+            </p>
+            <h3 className="mt-1 font-sf text-lg font-bold text-brand-navy">{r.title}</h3>
+            <p className="mt-2 flex-1 font-sf text-sm leading-relaxed text-brand-navy/80">{r.body}</p>
+            <ArrowUpRight className="mt-4 size-4 text-brand-bronze transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </Link>
+        ))}
+      </div>
+      <div className={`${CARD} border-brand-navy/60 mt-6 p-6 sm:p-8`}>
+        <p className="font-sf text-xs font-semibold uppercase tracking-[0.16em] text-brand-bronze">
+          Popular posts
+        </p>
+        <ul className="mt-4 space-y-3">
+          {POPULAR_POSTS.map((p) => (
+            <li key={p.href}>
+              <Link
+                href={p.href}
+                className="font-sf text-base font-medium text-brand-navy underline-offset-4 hover:underline"
+              >
+                {p.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link
+          href="/blog"
+          className="mt-5 inline-flex items-center gap-2 font-sf text-sm font-semibold text-brand-bronze"
+        >
+          All posts
+          <ArrowUpRight className="size-4" />
+        </Link>
       </div>
     </section>
   );

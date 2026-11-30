@@ -4,6 +4,7 @@ import {
   FinalCta,
   Hero,
   SiteHeader,
+  StartHere,
   Story,
   WhatIDid,
   WhoAmI,
@@ -29,6 +30,7 @@ export default function HomePage() {
       <WhoAmI />
       <Story />
       <WhatIDid />
+      <StartHere />
       <FinalCta />
       </div>
     </main>
