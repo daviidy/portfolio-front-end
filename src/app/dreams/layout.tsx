@@ -9,6 +9,8 @@ export const metadata: Metadata = {
       "My personal dream board: the goals I'm working toward and the ones I've already achieved.",
     path: "/dreams",
   }),
+  // Password-gated personal page: keep it out of search results.
+  robots: { index: false, follow: true },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

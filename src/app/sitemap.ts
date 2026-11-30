@@ -6,17 +6,14 @@ import { getDevToPosts } from "@/data/devto";
 import { absoluteUrl } from "@/lib/seo";
 
 // URLs here must match each page's canonical exactly (see src/lib/seo.ts).
-// Not listed: /roadmap/guide (noindex) and old /blog/devto-<id> redirect pages.
+// Not listed (noindex): /roadmap/guide, the password-gated personal pages
+// (/dreams, /fitness, /bicep-comeback, /quad-comeback, /content-calendars)
+// and old /blog/devto-<id> redirect pages.
 const STATIC_ROUTES = [
   "/",
   "/about",
   "/blog",
-  "/bicep-comeback",
-  "/content-calendars",
-  "/dreams",
   "/ebook",
-  "/fitness",
-  "/quad-comeback",
   "/resources",
   "/resources/retirement-tax-calculator",
   "/roadmap",

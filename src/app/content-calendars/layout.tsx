@@ -9,6 +9,8 @@ export const metadata: Metadata = {
       "My monthly content calendars for Instagram Reels and Stories, organized by year and month.",
     path: "/content-calendars",
   }),
+  // Password-gated personal page: keep it out of search results.
+  robots: { index: false, follow: true },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
