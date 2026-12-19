@@ -187,5 +187,14 @@
     "deadline": null,
     "image": "/dreams/orient-bambino-green.png",
     "achieved": false
+  },
+  {
+    "id": "1779986447795",
+    "title": "Wear a black double-breasted tuxedo",
+    "description": "Own and wear a tailored black double-breasted tuxedo with satin peak lapels, a black silk bow tie and velvet loafers.",
+    "category": "lifestyle",
+    "deadline": null,
+    "image": "/dreams/black-double-breasted-tuxedo.jpg",
+    "achieved": false
   }
 ]
