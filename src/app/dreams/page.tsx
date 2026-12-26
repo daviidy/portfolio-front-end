@@ -15,6 +15,7 @@ interface Dream {
   category: Category;
   deadline: string | null;
   image: string | null;
+  extraImages?: string[];
   achieved: boolean;
 }
 
@@ -169,7 +170,7 @@ function DreamsContent() {
 
     if (res.ok) {
       if (editingId) {
-        setDreams((prev) => prev.map((d) => (d.id === editingId ? payload : d)));
+        setDreams((prev) => prev.map((d) => (d.id === editingId ? { ...d, ...payload } : d)));
         // Keep achieved localStorage in sync
         const map = loadAchievedMap();
         map[editingId] = payload.achieved;
@@ -419,6 +420,10 @@ function DreamCard({
   onEdit: () => void;
   onDelete: () => void;
 }) {
+  const images = [dream.image, ...(dream.extraImages ?? [])].filter(
+    (src): src is string => Boolean(src)
+  );
+
   return (
     <div
       className={`group relative flex flex-col gap-3 border rounded-xl p-5 transition-all ${
@@ -448,8 +453,14 @@ function DreamCard({
 
       {/* Image block — always present */}
       <div className="relative w-full h-40 rounded-lg overflow-hidden bg-muted/50 border border-border/50">
-        {dream.image ? (
-          <Image src={dream.image} alt={dream.title} fill className="object-cover" unoptimized />
+        {images.length > 0 ? (
+          <div className="absolute inset-0 flex gap-1">
+            {images.map((src) => (
+              <div key={src} className="relative flex-1">
+                <Image src={src} alt={dream.title} fill className="object-cover" unoptimized />
+              </div>
+            ))}
+          </div>
         ) : (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
             <ImageIcon className="size-8 text-muted-foreground/30" />
